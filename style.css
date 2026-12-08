@@ -409,7 +409,15 @@ section { padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem); position:
   transition: border-color .2s, color .2s, transform .2s;
 }
 .skill-tag::before { content: '▸'; font-size: .6rem; color: var(--accent); }
-.skill-tag:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.skill-tag.has-logo { gap: .45rem; padding: .3rem .7rem .3rem .5rem; }
+.skill-tag.has-logo::before { content: none; }
+.skill-logo { width: 18px; height: 18px; flex: none; object-fit: contain; }
+.skill-tag.has-logo .skill-logo + .skill-logo { margin-left: -.15rem; }
+/* black brand marks (Next.js, GitHub, Vercel, OpenAI…) turn white on the dark theme */
+:root:not([data-theme="light"]) .skill-logo.mono { filter: invert(1); }
+@media (hover: hover) {
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+}
 
 /* ── PROJECTS · 3D ───────────────────────────────────────────────── */
 .projects-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -436,12 +444,16 @@ section { padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem); position:
   background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
   transition: transform .35s var(--ease), border-color .25s, box-shadow .25s;
 }
-.projects-track:not(.mode-3d) .project-card:hover {
-  transform: translateY(-8px); border-color: var(--accent); box-shadow: var(--glow);
+/* hover lift/zoom only where a real hover exists — on touch screens a sticky
+   :hover state can eat the first tap, so a phone tap goes straight to the link */
+@media (hover: hover) {
+  .projects-track:not(.mode-3d) .project-card:hover {
+    transform: translateY(-8px); border-color: var(--accent); box-shadow: var(--glow);
+  }
+  .project-card:hover .project-shot img { transform: scale(1.05); }
 }
 .project-shot { position: relative; aspect-ratio: 1200 / 750; overflow: hidden; background: var(--surface-2); }
 .project-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s var(--ease); }
-.project-card:hover .project-shot img { transform: scale(1.05); }
 .project-shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, color-mix(in srgb, var(--surface) 85%, transparent)); }
 
 .project-shot-gradient {
@@ -470,13 +482,32 @@ section { padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem); position:
 }
 .project-info p { font-size: .84rem; color: var(--muted); line-height: 1.6; flex: 1; }
 .project-foot { display: flex; align-items: center; gap: 1rem; margin-top: auto; }
-.project-open { font-size: .8rem; font-weight: 700; color: var(--accent); }
+.project-open {
+  position: relative; z-index: 2;               /* a real link, above the stretched card link */
+  font-size: .8rem; font-weight: 700; color: var(--accent);
+}
 .project-code {
   position: relative; z-index: 2;               /* sits above the stretched link */
   font-size: .8rem; font-weight: 700; color: var(--muted);
   border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
 }
-.project-code:hover { color: var(--text); border-color: var(--text); }
+@media (hover: hover) {
+  .project-code:hover { color: var(--text); border-color: var(--text); }
+}
+.project-card { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* phones & touch screens: "View live" becomes a clear one-tap button */
+@media (hover: none), (max-width: 900px) {
+  .project-foot { gap: .6rem; flex-wrap: wrap; padding-top: .2rem; }
+  .project-open, .project-code {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: .5rem 1rem; border-radius: 10px;
+    font-size: .85rem;
+  }
+  .project-open { background: var(--accent); color: var(--accent-ink); box-shadow: var(--glow); }
+  .project-code { color: var(--text); border: 1px solid var(--border); background: var(--surface-2); }
+  .project-open:active, .project-code:active { transform: scale(.97); }
+}
 
 /* 3D carousel mode */
 .projects-stage.is-3d {
