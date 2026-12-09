@@ -1,0 +1,10 @@
+{
+  "name": "Surprizo",
+  "short_name": "Surprizo",
+  "description": "Send a link that opens into a moment.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFE9EC",
+  "theme_color": "#E8174F",
+  "icons": [{ "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

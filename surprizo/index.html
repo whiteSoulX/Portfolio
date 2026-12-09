@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Surprizo — send a link that opens into a moment</title>
+  <meta name="description" content="20 animated surprises — runaway Valentine buttons, digital bouquets, birthday candles you blow out, Eid salami cards and more. Personalise one, share the link, and get an alert when it's opened." />
+  <meta name="theme-color" content="#FFE9EC" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Surprizo" />
+  <meta property="og:title" content="Surprizo — send a link that opens into a moment" />
+  <meta property="og:description" content="Make an animated surprise in a minute. Share the link. Know the moment they open it." />
+  <meta property="og:image" content="https://whitesoulx.github.io/Portfolio/surprizo/assets/img/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#E8174F"/><path d="M32 50C19 40.5 12.5 33 12.5 25.5c0-6 4.4-10.5 10-10.5 4.2 0 7.5 2.5 9.5 5.8 2-3.3 5.3-5.8 9.5-5.8 5.6 0 10 4.5 10 10.5C51.5 33 45 40.5 32 50z" fill="#FFE9EC"/><circle cx="48" cy="16" r="6" fill="#FFB627"/></svg>Surprizo</a>
+      <a class="nav-link" href="moments.html">My surprises<span class="badge" id="badge" hidden></span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Send a link that opens into a moment.</h1>
+          <p>Pick one of 20 animated surprises, add your own words and send the link on WhatsApp or Messenger. The second they open it, you get an alert.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#gallery">Choose a surprise</a>
+            <a class="btn ghost" id="exampleLink" href="#gallery" target="_blank" rel="noopener">Open an example</a>
+          </div>
+        </div>
+        <div class="demo" aria-label="A small working example">
+          <div class="demo-in" id="demo">
+            <div class="demo-heart" aria-hidden="true">💘</div>
+            <p class="demo-q" id="demoQ">Will you be my Valentine?</p>
+            <div class="demo-row" id="demoRow">
+              <button class="btn demo-yes" id="demoYes" type="button">Yes!</button>
+              <button class="btn demo-no" id="demoNo" type="button">No</button>
+            </div>
+            <p class="demo-caption" id="demoCap">Go on, try pressing No.</p>
+          </div>
+          <span class="demo-stamp-label" aria-hidden="true">Surprizo</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="gallery">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Choose a surprise</h2>
+            <p class="sec-lead">All of them work in Bangla or English, on any phone. No app and no sign-up — not for you, not for them.</p>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Filter surprises"></div>
+        </div>
+        <div class="stamps" id="stamps"></div>
+      </div>
+    </section>
+
+    <section class="sec how">
+      <div class="wrap">
+        <div>
+          <h2>You’ll know when it lands</h2>
+          <ol class="steps">
+            <li><div><b>Pick a surprise</b><span>Love notes, birthday cakes, Eid cards, quizzes and more.</span></div></li>
+            <li><div><b>Make it yours</b><span>Names, your words, a photo and music. The preview updates as you type.</span></div></li>
+            <li><div><b>Send the link</b><span>Copy it, share it to WhatsApp or Messenger, or show the QR code.</span></div></li>
+            <li><div><b>Get the alert</b><span>See when they open it and what they do — the Yes, the quiz score, the wish they send back.</span></div></li>
+          </ol>
+        </div>
+        <div class="phone" aria-label="Example alerts on a phone">
+          <p class="phone-time">21:14</p>
+          <p class="phone-date">Friday, 14 February</p>
+          <div class="push"><i>👀</i><div><b>Nusrat opened your surprise 💐</b><span>Digital bouquet, opened just now</span></div><small>now</small></div>
+          <div class="push"><i>💖</i><div><b>Nusrat said YES 💖</b><span>After trying to press No 6 times.</span></div><small>2m</small></div>
+          <div class="push"><i>🎂</i><div><b>Arif blew out the candles 🎂</b><span>Blew into the mic like a pro.</span></div><small>1h</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="faq">
+      <div class="wrap">
+        <div class="sec-head"><h2>Questions</h2></div>
+        <div class="faq">
+          <details><summary>Do they need to sign up or install anything?</summary><p>No. They tap the link and it opens in their browser. You don’t need an account either.</p></details>
+          <details><summary>Where are my words and photo kept?</summary><p>Inside the link itself, after the # sign — browsers never send that part to a server. Anyone with the full link can open it, so send it only to the person it’s for.</p></details>
+          <details><summary>How do the open alerts work?</summary><p>When the link is opened, the page sends a short alert to your private channel on <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy.sh</a>, a free open-source push service. You see it on your My surprises page, or on your phone with the free ntfy app. You can turn alerts off for any surprise.</p></details>
+          <details><summary>Can I write in Bangla?</summary><p>Yes. Every surprise accepts Bangla text, and the Eid card comes with a Bangla layout.</p></details>
+          <details><summary>Why is my link so long?</summary><p>Because the whole surprise travels inside it. A photo makes it longer. WhatsApp handles long links well; for Messenger, a surprise without a photo is the safest choice.</p></details>
+          <details><summary>Someone sent me something hurtful</summary><p>Close the page — it isn’t stored anywhere. If someone is using Surprizo to harass you, <a href="https://github.com/whiteSoulX/ExpressEmotion/issues" target="_blank" rel="noopener">report it on GitHub</a>.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Made in Dhaka by <a href="https://whitesoulx.github.io/Portfolio/" target="_blank" rel="noopener">Prisom Halder</a>.</span>
+      <a href="https://github.com/whiteSoulX/ExpressEmotion" target="_blank" rel="noopener">Source on GitHub</a>
+      <a href="moments.html">My surprises</a>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

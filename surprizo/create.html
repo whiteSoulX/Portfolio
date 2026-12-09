@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Make a surprise — Surprizo</title>
+  <meta name="theme-color" content="#FFE9EC" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#E8174F"/><path d="M32 50C19 40.5 12.5 33 12.5 25.5c0-6 4.4-10.5 10-10.5 4.2 0 7.5 2.5 9.5 5.8 2-3.3 5.3-5.8 9.5-5.8 5.6 0 10 4.5 10 10.5C51.5 33 45 40.5 32 50z" fill="#FFE9EC"/><circle cx="48" cy="16" r="6" fill="#FFB627"/></svg>Surprizo</a>
+      <a class="nav-link" href="moments.html">My surprises</a>
+    </div>
+  </header>
+  <main class="mk">
+    <div class="wrap">
+      <div>
+        <a class="mk-back" href="./#gallery">← All surprises</a>
+        <div id="builder"></div>
+      </div>
+      <aside class="mk-preview" aria-label="Live preview">
+        <div class="frame"><iframe id="previewFrame" title="Live preview of your surprise"></iframe></div>
+        <p class="frame-cap">Live preview — this is what they’ll see after opening the envelope.</p>
+      </aside>
+    </div>
+  </main>
+  <div class="mobile-bar">
+    <button class="btn ghost" type="button" id="mPreview">Preview</button>
+    <button class="btn" type="button" id="mCreate">Create link</button>
+  </div>
+  <script src="assets/vendor/qrcode.js"></script>
+  <script type="module" src="assets/js/builder.js"></script>
+</body>
+</html>
