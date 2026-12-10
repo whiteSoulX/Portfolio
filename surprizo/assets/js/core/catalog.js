@@ -38,7 +38,7 @@ export const TEMPLATES = [
   {
     id: 'valentine', cat: 'love', emoji: '💘', tint: '#E8174F', music: 'musicbox',
     name: 'Runaway No',
-    blurb: 'Ask the big question. The No button refuses to be caught.',
+    blurb: 'A glossy 3D heart asks the big question. The No button refuses to be caught.',
     fields: [
       { k: 'question', type: 'text', label: 'Your question', max: 70, def: 'Will you be my Valentine?' },
       { k: 'yes', type: 'text', label: 'Yes button', max: 24, def: 'Yes!' },
@@ -154,7 +154,7 @@ export const TEMPLATES = [
   {
     id: 'proposal', cat: 'love', emoji: '💍', tint: '#7B1E3A', music: 'piano',
     name: 'The ring box',
-    blurb: 'A velvet box opens, a ring glows, and the question appears.',
+    blurb: 'A 3D velvet box opens under a spotlight and a diamond ring rises out.',
     fields: [
       { k: 'speech', type: 'textarea', label: 'What you want to say first', max: 500,
         def: "Every plan I make has you in it. Every good day I've had, I wanted to tell you about first. So I'm asking —" },
@@ -226,7 +226,7 @@ export const TEMPLATES = [
   {
     id: 'candles', cat: 'cel', emoji: '🎂', tint: '#F76707', music: 'party',
     name: 'Blow out the candles',
-    blurb: 'They blow into their phone’s mic and the candles really go out.',
+    blurb: 'A 3D cake — they blow into their phone’s mic and the candles really go out.',
     fields: [
       { k: 'age', type: 'number', label: 'Age (optional)', min: 1, max: 120, def: 23 },
       { k: 'wish', type: 'textarea', label: 'Birthday message', max: 300,
@@ -236,7 +236,7 @@ export const TEMPLATES = [
   {
     id: 'gift', cat: 'cel', emoji: '🎁', tint: '#C92A2A', music: 'party', photo: true,
     name: 'Unwrap a gift',
-    blurb: 'A wrapped box shakes, the lid pops and your gift card rises out.',
+    blurb: 'A 3D gift box shakes, the lid blasts off and your card rises out of the light.',
     fields: [
       { k: 'inside', type: 'textarea', label: "What's inside", max: 200, def: 'One full day of me doing whatever you want. No complaints. Valid forever.' },
       { k: 'photo', type: 'photo', label: 'Photo inside the box (optional)' },
@@ -312,7 +312,7 @@ export const TEMPLATES = [
   {
     id: 'lantern', cat: 'cel', emoji: '🏮', tint: '#E8590C', music: 'piano',
     name: 'Sky lanterns',
-    blurb: 'Lanterns rise over the water carrying your wish. They can send one back.',
+    blurb: '3D lanterns rise over a lake carrying your wish. They can send one back.',
     fields: [
       { k: 'wish', type: 'textarea', label: 'Your wish for them', max: 220, def: 'I wish you a year as warm and bright as you make everyone else’s.' },
       { k: 'count', type: 'number', label: 'Number of lanterns', min: 5, max: 30, def: 14 },

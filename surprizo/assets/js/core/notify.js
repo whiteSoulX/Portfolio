@@ -83,7 +83,7 @@ export function makeNotifier(payload, templateName) {
   const once = new Set();
   return function notify(kind, title, message = '', { emoji = 'sparkles', key, name, color } = {}) {
     if (!topic || sent >= 12) return;
-    const dedupe = key ?? `${kind}:${title}`;
+    const dedupe = `${kind}:${key ?? title}`;
     if (once.has(dedupe)) return;
     once.add(dedupe);
     sent++;

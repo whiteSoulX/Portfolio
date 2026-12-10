@@ -75,7 +75,7 @@ window.I18N = {
     "proj.snake": "A Python-based snake creature that looks awesome as it follows your cursor around the screen.",
     "proj.dhakaflatfinder": "A rental-listing app for Dhaka's bachelors and students — flats, single rooms and mess seats, searchable by area or map distance, dealing with owners directly.",
     "proj.techteria": "AI chatbot and Facebook page auto-reply service for small businesses — answers in Bangla, English or Banglish and captures leads around the clock.",
-    "proj.surprizo": "20 animated surprises you personalise and share as a link — with an alert the moment it's opened.",
+    "proj.surprizo": "20 surprises that open in 3D — personalise one, share the link, and get an alert the moment it's opened.",
 
     "certs.label": "Credentials",
     "certs.title": "Certificates",
@@ -185,7 +185,7 @@ window.I18N = {
     "proj.snake": "একটি পাইথন-ভিত্তিক স্নেক ক্রিয়েচার, যা কার্সার নড়াচড়া করলে দুর্দান্তভাবে অনুসরণ করে।",
     "proj.dhakaflatfinder": "ঢাকার ব্যাচেলর ও শিক্ষার্থীদের জন্য একটি বাসা ভাড়ার প্ল্যাটফর্ম — ফ্ল্যাট, সিঙ্গেল রুম ও মেস সিট এলাকা বা মানচিত্রে দূরত্ব দেখে খুঁজুন, মধ্যস্বত্বভোগী ছাড়াই সরাসরি বাড়িওয়ালার সাথে যোগাযোগ করুন।",
     "proj.techteria": "ছোট ব্যবসার জন্য এআই চ্যাটবট ও ফেসবুক পেজ অটো-রিপ্লাই সার্ভিস — বাংলা, ইংরেজি বা বাংলিশে উত্তর দেয় এবং দিনরাত ২৪ ঘণ্টা লিড সংগ্রহ করে।",
-    "proj.surprizo": "২০টি অ্যানিমেটেড সারপ্রাইজ — নিজের মতো সাজিয়ে লিংকে পাঠান, আর খোলার সঙ্গে সঙ্গেই নোটিফিকেশন পান।",
+    "proj.surprizo": "২০টি থ্রিডি সারপ্রাইজ — নিজের মতো সাজিয়ে লিংকে পাঠান, আর খোলার সঙ্গে সঙ্গেই নোটিফিকেশন পান।",
 
     "certs.label": "সনদপত্র",
     "certs.title": "সার্টিফিকেট",

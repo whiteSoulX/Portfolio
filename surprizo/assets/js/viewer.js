@@ -78,13 +78,30 @@ async function boot() {
   }
 
   if (!preview && !mod.noGate) {
-    await gate(t, ctx);
+    await openGate(t, ctx);
   }
   if (!preview && music !== 'none') {
     audio.playMusic(music);
     soundButton();
   }
   await mod.mount(stage, data, ctx);
+}
+
+// Prefer the 3D envelope; fall back to the CSS one when WebGL is missing,
+// motion is reduced, or the 3D code takes too long to arrive.
+async function openGate(t, ctx) {
+  try {
+    const mod = await Promise.race([
+      import('./core/gate3d.js'),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 8000)),
+    ]);
+    if (!mod.canRun3D()) throw new Error('no webgl');
+    document.head.append(h('style', { text: mod.css }));
+    await mod.gate3d({ t, to: ctx.toRaw, from: ctx.fromRaw, audio, fx });
+  } catch (err) {
+    if (err?.message !== 'no webgl' && err?.message !== 'slow') console.warn('3D opening unavailable:', err);
+    await gate(t, ctx);
+  }
 }
 
 function gate(t, ctx) {
