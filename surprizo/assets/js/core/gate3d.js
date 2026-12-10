@@ -291,7 +291,7 @@ export async function gate3d({ t, to, from, audio, fx }) {
     });
     await wait(120);
     audio.sfx('paper');
-    tween(750, (k) => { flapPivot.rotation.x = -2.95 * k; }, ease.inOutCubic);
+    tween(750, (k) => { flapPivot.rotation.x = -3.4 * k; }, ease.inOutCubic);
     await wait(480);
     letter.visible = true;
 

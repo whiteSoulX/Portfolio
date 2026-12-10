@@ -89,17 +89,34 @@ async function boot() {
 
 // Prefer the 3D envelope; fall back to the CSS one when WebGL is missing,
 // motion is reduced, or the 3D code takes too long to arrive.
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+  } catch {
+    return false;
+  }
+}
+
 async function openGate(t, ctx) {
+  if (!hasWebGL() || matchMedia('(prefers-reduced-motion: reduce)').matches) return gate(t, ctx);
+  // Shown while the 3D code downloads, so the screen is never blank.
+  const pre = h('div', { class: 'pregate', 'aria-hidden': 'true' },
+    h('p', { class: 'gate-to' }, ctx.toRaw ? `For ${ctx.toRaw}` : 'For you'),
+    h('span', { class: 'pregate-glow' }));
+  document.body.append(pre);
   try {
     const mod = await Promise.race([
       import('./core/gate3d.js'),
-      new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 8000)),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 9000)),
     ]);
-    if (!mod.canRun3D()) throw new Error('no webgl');
     document.head.append(h('style', { text: mod.css }));
-    await mod.gate3d({ t, to: ctx.toRaw, from: ctx.fromRaw, audio, fx });
+    const done = mod.gate3d({ t, to: ctx.toRaw, from: ctx.fromRaw, audio, fx });
+    setTimeout(() => pre.remove(), 1200);
+    await done;
   } catch (err) {
-    if (err?.message !== 'no webgl' && err?.message !== 'slow') console.warn('3D opening unavailable:', err);
+    if (err?.message !== 'slow') console.warn('3D opening unavailable:', err);
+    pre.remove();
     await gate(t, ctx);
   }
 }
